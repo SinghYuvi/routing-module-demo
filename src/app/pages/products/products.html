@@ -1,0 +1,14 @@
+<h2>Products Page</h2>
+<a routerLink="/products/101" [queryParams]="{ category: 'mobile' }" fragment="loading">
+  View Product 101 </a
+><br />
+<a routerLink="/products/102" [queryParams]="{ category: 'mobile' }" fragment="loading">
+  View Product 102
+</a>
+<br />
+<a [routerLink]="['/products', 103]" [queryParams]="{ category: 'laptop' }" fragment="loading">
+  View Product 103 </a
+><br />
+<a [routerLink]="['/products', 104]" [queryParams]="{ category: 'laptop' }" fragment="loading">
+  View Product 104
+</a>
