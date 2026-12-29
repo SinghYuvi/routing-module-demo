@@ -1,7 +1,12 @@
 <h2>Welcome to Home Page</h2>
 <p>This application demonstrates Angular routing using NgModule-based Architechture!</p>
 
-<h3>Directly jump on:</h3>
-<button (click)="onLoadAbout()">About Us</button>
-<button (click)="onLoadProduct()">Products</button>
-<button (click)="onLoadDashboard()">Dashboard</button>
+<p>
+  Login Status:
+  <strong>
+    {{ authService.isLoggedIn ? 'Logged In' : 'Logged Out' }}
+  </strong>
+</p>
+
+<button (click)="login()">Login</button>
+<button (click)="logout()">Logout</button>

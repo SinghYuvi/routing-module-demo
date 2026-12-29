@@ -10,6 +10,7 @@ import { NotFound } from './pages/not-found/not-found';
 import { Dashboard } from './pages/dashboard/dashboard';
 import { Profile } from './pages/profile/profile';
 import { Settings } from './pages/settings/settings';
+import { Login } from './pages/login/login';
 
 @NgModule({
   declarations: [
@@ -22,6 +23,7 @@ import { Settings } from './pages/settings/settings';
     Dashboard,
     Profile,
     Settings,
+    Login,
   ],
   imports: [BrowserModule, AppRoutingModule],
   providers: [provideBrowserGlobalErrorListeners()],

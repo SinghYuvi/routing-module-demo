@@ -1,5 +1,14 @@
 <h2>Dashboard Page</h2>
 <p>Welcome to Dashboard Page</p>
+<p>
+  Login Status:
+  <strong>
+    {{ authService.isLoggedIn ? 'Logged In' : 'Logged Out' }}
+  </strong>
+</p>
+
+<button (click)="logout()">Logout</button>
+
 <p>This is Declarative Navigation</p>
 <nav>
   <a routerLink="profile" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
@@ -9,9 +18,5 @@
     >Settings</a
   >
 </nav>
-<p>This is Programmatic Navigation</p>
-<button class="btn-btn-primary" (click)="onProfile()">Profile</button>
-<button class="btn-btn-primary" (click)="onSettings()">Settings</button>
-
 <hr />
 <router-outlet></router-outlet>

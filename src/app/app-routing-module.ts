@@ -8,6 +8,10 @@ import { Dashboard } from './pages/dashboard/dashboard';
 import { NotFound } from './pages/not-found/not-found';
 import { Profile } from './pages/profile/profile';
 import { Settings } from './pages/settings/settings';
+import { AuthGuard } from './class-based guards/auth.guard';
+import { AuthChildGuard } from './class-based guards/auth-child.guard';
+import { authGuard } from './functional guards/auth.guard';
+import { authChildGuard } from './functional guards/auth-child.guard';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -18,12 +22,15 @@ const routes: Routes = [
   {
     path: 'dashboard',
     component: Dashboard,
+
+    // Class-based Auth Guard i.e CanActivate, CanActivateChild
+    //canActivate: [AuthGuard],
+    //canActivateChild: [AuthChildGuard],
+
+    // Functional Auth Guard i.e CanActivateFn, CanActivateChildFn
+    canActivate: [authGuard],
+    canActivateChild: [authChildGuard],
     children: [
-      {
-        path: '',
-        redirectTo: 'profile',
-        pathMatch: 'full',
-      },
       {
         path: 'profile',
         component: Profile,

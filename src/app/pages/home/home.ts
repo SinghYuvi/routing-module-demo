@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { AuthService } from '../../service/auth.service';
 
 @Component({
   selector: 'app-home',
@@ -8,14 +9,19 @@ import { Router } from '@angular/router';
   templateUrl: './home.html',
 })
 export class Home {
-  private router = inject(Router);
-  onLoadAbout() {
-    this.router.navigate(['/about']);
+  constructor(
+    public authService: AuthService,
+    private router: Router,
+  ) {}
+
+  login(): void {
+    this.authService.login();
+
+    // Redirect to Dashboard after login
+    this.router.navigate(['/dashboard']);
   }
-  onLoadProduct() {
-    this.router.navigateByUrl('/products');
-  }
-  onLoadDashboard() {
-    this.router.navigateByUrl('/dashboard');
+
+  logout(): void {
+    this.authService.logout();
   }
 }

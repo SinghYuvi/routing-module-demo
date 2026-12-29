@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
+import { AuthService } from '../../service/auth.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -10,12 +11,11 @@ import { Router, ActivatedRoute } from '@angular/router';
 export class Dashboard {
   constructor(
     private router: Router,
-    private route: ActivatedRoute,
+    public authService: AuthService,
   ) {}
-  onProfile() {
-    this.router.navigate(['profile'], { relativeTo: this.route });
-  }
-  onSettings() {
-    this.router.navigate(['settings'], { relativeTo: this.route });
+
+  logout(): void {
+    this.authService.logout();
+    this.router.navigate(['/home']);
   }
 }
