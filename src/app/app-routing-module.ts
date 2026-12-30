@@ -15,14 +15,14 @@ import { authChildGuard } from './functional guards/auth-child.guard';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
-  { path: 'home', component: Home },
-  { path: 'about', component: About },
-  { path: 'products', component: Products },
-  { path: 'products/:id', component: ProductDetails },
+  { path: 'home', component: Home, title: 'Home' },
+  { path: 'about', component: About, title: 'About Us' },
+  { path: 'products', component: Products, title: 'Products' },
+  { path: 'products/:id', component: ProductDetails, title: 'Product Details' },
   {
     path: 'dashboard',
     component: Dashboard,
-
+    title: 'Dashboard',
     // Class-based Auth Guard i.e CanActivate, CanActivateChild
     //canActivate: [AuthGuard],
     //canActivateChild: [AuthChildGuard],
